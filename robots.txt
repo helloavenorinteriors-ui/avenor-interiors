@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://helloavenorinteriors-ui.github.io/avenor-interiors/sitemap.xml
