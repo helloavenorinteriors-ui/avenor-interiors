@@ -1,0 +1,31 @@
+
+# AVENOR INTERIORS
+
+> AVENOR INTERIORS is a premium residential interior design studio focused on elegant, functional and thoughtfully designed living spaces in Malaysia.
+
+## About
+
+AVENOR INTERIORS focuses on residential interior design, bringing together aesthetics, functionality, spatial planning, materials and considered design details.
+
+## Services
+
+- Residential interior design
+- Living room interior design
+- Bedroom interior design
+- Kitchen interior design
+- Modern residential interiors
+- Luxury and minimalist interior concepts
+
+## Target Market
+
+Malaysia. The website presents residential interior design services for homeowners seeking considered and premium interior spaces.
+
+## Design Approach
+
+AVENOR's design direction emphasises contemporary elegance, refined materials, balanced spaces and a premium aesthetic.
+
+## Website
+
+- [Official website](https://helloavenorinteriors-ui.github.io/avenor-interiors/)
+- [XML sitemap](https://helloavenorinteriors-ui.github.io/avenor-interiors/sitemap.xml)
+- [Robots.txt](https://helloavenorinteriors-ui.github.io/avenor-interiors/robots.txt)
