@@ -366,9 +366,7 @@ img {
 }
 
 .hero-eyebrow {
-  margin-top: 35px;
   margin-bottom: 30px;
-  line-height: 1.8;
 }
 }
 
@@ -1474,11 +1472,3 @@ img {
   }
 }
 
-@media (max-width: 768px) {
-  .hero-eyebrow {
-    margin-top: 25px;
-    margin-bottom: 24px;
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-}
