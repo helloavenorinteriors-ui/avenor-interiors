@@ -322,7 +322,7 @@ const portfolioImageURLs = {
         "A home should feel like an extension of who you are.",
 
       author:
-        "ILLUSTRATIVE CLIENT MESSAGE"
+        "THE AVENOR DESIGN PHILOSOPHY"
     },
 
     {
@@ -330,7 +330,7 @@ const portfolioImageURLs = {
         "True elegance is found in the details that make a space feel personal.",
 
       author:
-        "ILLUSTRATIVE CLIENT MESSAGE"
+        "THE AVENOR DESIGN PHILOSOPHY"
     },
 
     {
@@ -338,7 +338,7 @@ const portfolioImageURLs = {
         "The most meaningful spaces are designed around the way we live.",
 
       author:
-        "ILLUSTRATIVE CLIENT MESSAGE"
+        "THE AVENOR DESIGN PHILOSOPHY"
     }
 
   ];
