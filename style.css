@@ -1338,6 +1338,112 @@ img {
   }
 }
 
+
+/* =========================================
+   TYPOGRAPHY READABILITY IMPROVEMENTS
+========================================= */
+
+/* Small section labels and eyebrows */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+}
+
+/* Section numbering and labels */
+.section-label {
+  font-size: 11px;
+}
+
+/* General paragraph readability */
+.intro-bottom p,
+.section-heading > p:last-child,
+.about-text > p:not(.eyebrow),
+.statement-bottom p,
+.service-info p,
+.process-item p,
+.contact-description,
+.faq-item p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Service category labels */
+.service-info span {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+
+/* Portfolio filters */
+.filter-btn {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* Portfolio captions */
+.portfolio-caption p {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+/* Portfolio numbering */
+.portfolio-caption > span {
+  font-size: 14px;
+}
+
+/* Small buttons and text links */
+.button {
+  font-size: 11px;
+}
+
+.text-link {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+
+/* Hero bottom labels */
+.hero-bottom {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+
+/* Navigation */
+.navigation a {
+  font-size: 12px;
+}
+
+/* Mobile readability */
+@media (max-width: 768px) {
+  .eyebrow {
+    font-size: 11px;
+  }
+
+  .intro-bottom p,
+  .section-heading > p:last-child,
+  .about-text > p:not(.eyebrow),
+  .statement-bottom p,
+  .service-info p,
+  .process-item p,
+  .contact-description,
+  .faq-item p {
+    font-size: 14px;
+  }
+
+  .service-info span,
+  .portfolio-caption p {
+    font-size: 10px;
+  }
+
+  .filter-btn {
+    font-size: 11px;
+  }
+
+  .text-link,
+  .button {
+    font-size: 10px;
+  }
+}
+
+
 /* =========================================
    ACCESSIBILITY
 ========================================= */
