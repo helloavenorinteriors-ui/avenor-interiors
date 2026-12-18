@@ -1471,3 +1471,8 @@ img {
   }
 }
 
+/* Fine-tune hero eyebrow position only */
+.hero-eyebrow {
+  transform: translateY(15px);
+}
+
