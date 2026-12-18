@@ -349,7 +349,7 @@ img {
   position: relative;
   z-index: 2;
   margin-left: 11%;
-  margin-top: 45px;
+  margin-top: 0px;
   max-width: 680px;
   animation: heroReveal 1.3s .3s both;
 }
