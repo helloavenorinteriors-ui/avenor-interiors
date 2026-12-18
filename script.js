@@ -168,48 +168,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Staggered service cards
-    gsap.from(".service-card", {
-      y: 55,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.2,
-      ease: "power3.out",
-
-      scrollTrigger: {
-        trigger: ".service-grid",
-        start: "top 80%"
-      }
-    });
-
-    // Portfolio entrance
-    gsap.from(".portfolio-item", {
-      y: 45,
-      opacity: 0,
-      duration: 0.9,
-      stagger: 0.18,
-      ease: "power3.out",
-
-      scrollTrigger: {
-        trigger: ".portfolio-grid",
-        start: "top 80%"
-      }
-    });
-
-    // Process timeline
-    gsap.from(".process-item", {
-      x: -35,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.15,
-      ease: "power2.out",
-
-      scrollTrigger: {
-        trigger: ".process-list",
-        start: "top 80%"
-      }
-    });
-
     ScrollTrigger.refresh();
 
   }
