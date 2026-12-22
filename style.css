@@ -1671,3 +1671,56 @@ img {
     margin-top: 40px;
   }
 }
+
+/* AVENOR INLINE NEWSLETTER FEEDBACK */
+
+.newsletter-responses {
+  margin-top: 14px;
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.newsletter-responses .response {
+  padding: 10px 0;
+}
+
+.newsletter-responses #mce-success-response {
+  color: var(--bronze-light);
+}
+
+.newsletter-responses #mce-success-response::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 9px;
+  border: 1px solid var(--bronze-light);
+  border-radius: 50%;
+}
+
+.newsletter-responses #mce-error-response {
+  color: #e58b83;
+}
+
+.newsletter-form button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.newsletter-spinner {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 8px;
+  border: 1px solid var(--bronze-light);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: avenor-spin .7s linear infinite;
+}
+
+@keyframes avenor-spin {
+  to { transform: rotate(360deg); }
+}
