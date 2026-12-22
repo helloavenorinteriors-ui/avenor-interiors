@@ -581,6 +581,8 @@ const portfolioImageURLs = {
 
       params.set("EMAIL", email);
 
+      params.set("tags", "1868347");
+
       params.set(
         "b_fc38b58fa0867402d8a54e032_0462e785c2",
         ""
