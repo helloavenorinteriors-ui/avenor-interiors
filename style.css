@@ -1629,9 +1629,11 @@ img {
 
 /* SECTION 07 – CLEAN NEWSLETTER LAYOUT */
 
+/* SECTION 07 – CLEAN NEWSLETTER LAYOUT */
+
 #contact .newsletter-signup {
-  border-top: none;
-  padding-top: 0;
+  border-top: 1px solid rgba(208, 170, 120, .32);
+  padding-top: 34px;
   margin-top: 55px;
   width: 100%;
   max-width: 930px;
