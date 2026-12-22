@@ -487,4 +487,235 @@ const portfolioImageURLs = {
     "AVENOR INTERIORS — Experience initialized."
   );
 
+     /* =====================================
+     13. MAILCHIMP NEWSLETTER — INLINE SIGNUP
+  ===================================== */
+
+  const newsletterForm = document.getElementById(
+    "mc-embedded-subscribe-form"
+  );
+
+  const newsletterEmail = document.getElementById("mce-EMAIL");
+  const newsletterButton = document.getElementById("mc-embedded-subscribe");
+
+  const newsletterResponses = document.getElementById("mce-responses");
+  const newsletterError = document.getElementById("mce-error-response");
+  const newsletterSuccess = document.getElementById("mce-success-response");
+
+  if (
+    newsletterForm &&
+    newsletterEmail &&
+    newsletterButton &&
+    newsletterResponses &&
+    newsletterError &&
+    newsletterSuccess
+  ) {
+
+    function showNewsletterMessage(type, message) {
+
+      newsletterError.textContent = "";
+      newsletterSuccess.textContent = "";
+
+      newsletterError.style.display = "none";
+      newsletterSuccess.style.display = "none";
+
+      const target =
+        type === "success" ? newsletterSuccess : newsletterError;
+
+      target.textContent = message;
+      target.style.display = "block";
+
+      newsletterResponses.dataset.state = type;
+    }
+
+    newsletterForm.addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      const email = newsletterEmail.value.trim();
+
+      const honeypot = newsletterForm.querySelector(
+        'input[name="b_fc38b58fa0867402d8a54e032_0462e785c2"]'
+      );
+
+      if (!email) {
+        showNewsletterMessage(
+          "error",
+          "Please enter your email address."
+        );
+        newsletterEmail.focus();
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailPattern.test(email)) {
+        showNewsletterMessage(
+          "error",
+          "Please enter a valid email address."
+        );
+        newsletterEmail.focus();
+        return;
+      }
+
+      if (honeypot && honeypot.value.trim() !== "") return;
+
+      const originalButtonHTML = newsletterButton.innerHTML;
+
+      newsletterButton.disabled = true;
+      newsletterButton.setAttribute("aria-busy", "true");
+
+      newsletterButton.innerHTML =
+        'SUBSCRIBING <span class="newsletter-spinner"></span>';
+
+      newsletterError.style.display = "none";
+      newsletterSuccess.style.display = "none";
+
+      const formAction = newsletterForm.getAttribute("action");
+
+      const jsonpAction = formAction
+        .replace("/subscribe/post?", "/subscribe/post-json?")
+        .replace(/&amp;/g, "&");
+
+      const params = new URLSearchParams();
+
+      params.set("EMAIL", email);
+
+      params.set(
+        "b_fc38b58fa0867402d8a54e032_0462e785c2",
+        ""
+      );
+
+      const callbackName =
+        "avenorMailchimpCallback_" + Date.now();
+
+      let scriptElement;
+      let finished = false;
+
+      function finish() {
+
+        if (finished) return;
+
+        finished = true;
+
+        if (scriptElement) {
+          scriptElement.remove();
+        }
+
+        delete window[callbackName];
+
+        newsletterButton.disabled = false;
+        newsletterButton.removeAttribute("aria-busy");
+
+        newsletterButton.innerHTML = originalButtonHTML;
+      }
+
+      const timeoutId = setTimeout(() => {
+
+        finish();
+
+        showNewsletterMessage(
+          "error",
+          "We couldn't complete your subscription. Please try again."
+        );
+
+      }, 12000);
+
+      window[callbackName] = response => {
+
+        clearTimeout(timeoutId);
+
+        finish();
+
+        if (response && response.result === "success") {
+
+          newsletterForm.reset();
+
+          showNewsletterMessage(
+            "success",
+            "You're subscribed! Thank you for joining The Avenor Edit."
+          );
+
+          return;
+        }
+
+        const rawMessage =
+          response && response.msg ? response.msg : "";
+
+        const cleanMessage =
+          rawMessage.replace(/<[^>]*>/g, "").trim();
+
+        const lowerMessage = cleanMessage.toLowerCase();
+
+        if (
+          lowerMessage.includes("already subscribed") ||
+          lowerMessage.includes("already a list member")
+        ) {
+
+          showNewsletterMessage(
+            "error",
+            "This email address is already subscribed to The Avenor Edit."
+          );
+
+        } else if (
+          lowerMessage.includes("valid email") ||
+          lowerMessage.includes("email address")
+        ) {
+
+          showNewsletterMessage(
+            "error",
+            "Please check your email address and try again."
+          );
+
+          newsletterEmail.setAttribute("aria-invalid", "true");
+
+        } else {
+
+          showNewsletterMessage(
+            "error",
+            cleanMessage ||
+            "We couldn't process your subscription. Please try again."
+          );
+
+        }
+
+      };
+
+      scriptElement = document.createElement("script");
+
+      scriptElement.onerror = () => {
+
+        clearTimeout(timeoutId);
+
+        finish();
+
+        showNewsletterMessage(
+          "error",
+          "A connection issue prevented your subscription. Please try again."
+        );
+
+      };
+
+      scriptElement.src =
+        `${jsonpAction}&${params.toString()}&c=${callbackName}`;
+
+      document.body.appendChild(scriptElement);
+
+    });
+
+    newsletterEmail.addEventListener("input", () => {
+
+      newsletterEmail.removeAttribute("aria-invalid");
+
+      if (newsletterResponses.dataset.state === "error") {
+
+        newsletterError.style.display = "none";
+        newsletterResponses.dataset.state = "";
+
+      }
+
+    });
+
+  }
+
 });
